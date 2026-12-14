@@ -46,3 +46,49 @@ export function directAIProviderForProtocol(protocol: string): DirectAIProvider 
 export function isWorkflowProtocol(protocol: string): protocol is "runninghub" | "comfyui" {
     return protocol === "runninghub" || protocol === "comfyui";
 }
+
+export type ProtocolFilterKey = "all" | "recommended" | "general" | "workflow";
+export type PresetChannelCard = {
+    id: string;
+    name: string;
+    protocol: ModelChannelProtocol;
+    baseUrl: string;
+    icon?: string;
+    invertInDark?: boolean;
+    category: Exclude<ProtocolFilterKey, "all">;
+};
+
+export const presetChannelCards: PresetChannelCard[] = [
+    { id: "openai", name: "OpenAI", protocol: "openai", baseUrl: "https://api.openai.com", icon: "/icons/openai.svg", invertInDark: true, category: "general" },
+    { id: "gemini", name: "Gemini", protocol: "gemini", baseUrl: "https://generativelanguage.googleapis.com", icon: "/icons/gemini.svg", category: "general" },
+    { id: "grok2api", name: "Grok2API", protocol: "grok2api", baseUrl: "", icon: "/icons/grok.svg", invertInDark: true, category: "general" },
+    { id: "minimax", name: "MiniMax", protocol: "minimax", baseUrl: "https://api.minimax.cn", icon: "/icons/minimax.svg", category: "recommended" },
+    { id: "ark", name: "火山方舟", protocol: "ark", baseUrl: "https://ark.cn-beijing.volces.com/api/v3", icon: "/icons/doubao.svg", category: "recommended" },
+    { id: "mimo", name: "MiMo", protocol: "mimo", baseUrl: "https://api.xiaomimimo.com", icon: "/icons/xiaomi.svg", invertInDark: true, category: "recommended" },
+    { id: "88api", name: "88API", protocol: "88api", baseUrl: "https://88api.net", category: "recommended" },
+    { id: "ucloud", name: "UCloud", protocol: "ucloud", baseUrl: "https://cp.compshare.cn", category: "recommended" },
+    { id: "metaso", name: "METASO", protocol: "minimax", baseUrl: "https://metaso.cn/api/minimax", category: "recommended" },
+    { id: "tokendance", name: "TokenDance", protocol: "tokendance", baseUrl: "https://tokendance.space/gateway", category: "recommended" },
+    { id: "infistar", name: "无限星河", protocol: "openai", baseUrl: "https://infistar.cc", category: "recommended" },
+    { id: "apimart", name: "APIMart", protocol: "apimart", baseUrl: "https://api.apimart.ai", category: "recommended" },
+    { id: "autodl", name: "AutoDL", protocol: "autodl", baseUrl: "https://autodl.art", category: "recommended" },
+    { id: "runninghub", name: "RunningHub", protocol: "runninghub", baseUrl: "https://www.runninghub.cn", category: "workflow" },
+    { id: "comfyui", name: "ComfyUI", protocol: "comfyui", baseUrl: "", category: "workflow" },
+    { id: "kie", name: "KIE", protocol: "kie", baseUrl: "https://api.kie.ai/api", category: "recommended" },
+];
+
+export const protocolFilterOptions: Array<{ key: ProtocolFilterKey; label: string }> = [
+    { key: "all", label: "全部" },
+    { key: "recommended", label: "快捷接入" },
+    { key: "general", label: "通用协议" },
+    { key: "workflow", label: "工作流" },
+];
+
+export function protocolHostLabel(baseUrl: string, workflow: boolean) {
+    if (!baseUrl) return workflow ? "本地 / 自定义工作流服务" : "自定义服务地址";
+    try {
+        return new URL(baseUrl).host;
+    } catch {
+        return baseUrl;
+    }
+}
