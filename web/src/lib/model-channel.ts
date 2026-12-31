@@ -5,13 +5,11 @@ export const modelChannelProtocols = [
     { value: "minimax", label: "MiniMax & METASO", baseUrl: "https://metaso.cn/api/minimax" },
     { value: "ucloud", label: "UCloud", baseUrl: "https://cp.compshare.cn" },
     { value: "apimart", label: "APIMart", baseUrl: "https://api.apimart.ai", directRequestPlan: true },
-    { value: "88api", label: "88API", baseUrl: "https://88api.net" },
     { value: "tokendance", label: "TokenDance", baseUrl: "https://tokendance.space/gateway", directRequestPlan: true },
     { value: "runninghub", label: "RunningHub", baseUrl: "https://www.runninghub.cn" },
     { value: "comfyui", label: "ComfyUI", baseUrl: "" },
     { value: "autodl", label: "AutoDL", baseUrl: "https://autodl.art", directRequestPlan: true },
     { value: "ark", label: "火山方舟", baseUrl: "https://ark.cn-beijing.volces.com/api/v3", directRequestPlan: true },
-    { value: "kie", label: "KIE", baseUrl: "https://api.kie.ai/api", directRequestPlan: true },
     { value: "mimo", label: "MiMo", baseUrl: "https://api.xiaomimimo.com" },
 ] as const;
 
@@ -65,16 +63,16 @@ export const presetChannelCards: PresetChannelCard[] = [
     { id: "minimax", name: "MiniMax", protocol: "minimax", baseUrl: "https://api.minimax.cn", icon: "/icons/minimax.svg", category: "recommended" },
     { id: "ark", name: "火山方舟", protocol: "ark", baseUrl: "https://ark.cn-beijing.volces.com/api/v3", icon: "/icons/doubao.svg", category: "recommended" },
     { id: "mimo", name: "MiMo", protocol: "mimo", baseUrl: "https://api.xiaomimimo.com", icon: "/icons/xiaomi.svg", invertInDark: true, category: "recommended" },
-    { id: "88api", name: "88API", protocol: "88api", baseUrl: "https://88api.net", category: "recommended" },
+    { id: "88api", name: "88API", protocol: "openai", baseUrl: "https://88api.net", category: "recommended" },
     { id: "ucloud", name: "UCloud", protocol: "ucloud", baseUrl: "https://cp.compshare.cn", category: "recommended" },
     { id: "metaso", name: "METASO", protocol: "minimax", baseUrl: "https://metaso.cn/api/minimax", category: "recommended" },
     { id: "tokendance", name: "TokenDance", protocol: "tokendance", baseUrl: "https://tokendance.space/gateway", category: "recommended" },
     { id: "infistar", name: "无限星河", protocol: "openai", baseUrl: "https://infistar.cc", category: "recommended" },
     { id: "apimart", name: "APIMart", protocol: "apimart", baseUrl: "https://api.apimart.ai", category: "recommended" },
+    { id: "grooroute", name: "GrooRoute", protocol: "openai", baseUrl: "https://grooroute.com", category: "recommended" },
     { id: "autodl", name: "AutoDL", protocol: "autodl", baseUrl: "https://autodl.art", category: "recommended" },
     { id: "runninghub", name: "RunningHub", protocol: "runninghub", baseUrl: "https://www.runninghub.cn", category: "workflow" },
     { id: "comfyui", name: "ComfyUI", protocol: "comfyui", baseUrl: "", category: "workflow" },
-    { id: "kie", name: "KIE", protocol: "kie", baseUrl: "https://api.kie.ai/api", category: "recommended" },
 ];
 
 export const protocolFilterOptions: Array<{ key: ProtocolFilterKey; label: string }> = [

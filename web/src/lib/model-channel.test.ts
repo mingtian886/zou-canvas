@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import test from "node:test";
-import { directAIProviderForProtocol, modelChannelDefaultBaseUrls, modelChannelProtocolOptions } from "./model-channel";
+import { directAIProviderForProtocol, modelChannelDefaultBaseUrls, modelChannelProtocolOptions, presetChannelCards } from "./model-channel";
 
 test("built-in protocol options retain both settings panels' labels and order", () => {
     assert.deepEqual(modelChannelProtocolOptions, [
@@ -10,13 +10,11 @@ test("built-in protocol options retain both settings panels' labels and order", 
         { label: "MiniMax & METASO", value: "minimax" },
         { label: "UCloud", value: "ucloud" },
         { label: "APIMart", value: "apimart" },
-        { label: "88API", value: "88api" },
         { label: "TokenDance", value: "tokendance" },
         { label: "RunningHub", value: "runninghub" },
         { label: "ComfyUI", value: "comfyui" },
         { label: "AutoDL", value: "autodl" },
         { label: "火山方舟", value: "ark" },
-        { label: "KIE", value: "kie" },
         { label: "MiMo", value: "mimo" },
     ]);
 });
@@ -29,24 +27,33 @@ test("built-in protocols retain all existing default URLs", () => {
         minimax: "https://metaso.cn/api/minimax",
         ucloud: "https://cp.compshare.cn",
         apimart: "https://api.apimart.ai",
-        "88api": "https://88api.net",
         runninghub: "https://www.runninghub.cn",
         comfyui: "",
         autodl: "https://autodl.art",
         ark: "https://ark.cn-beijing.volces.com/api/v3",
-        kie: "https://api.kie.ai/api",
         mimo: "https://api.xiaomimimo.com",
         tokendance: "https://tokendance.space/gateway",
     });
 });
 
+test("channel presets keep OpenAI-compatible endpoints without referral links", () => {
+    const endpoints = presetChannelCards.filter(({ id }) => id === "88api" || id === "grooroute");
+    assert.deepEqual(endpoints.map(({ protocol, baseUrl }) => [protocol, baseUrl]), [
+        ["openai", "https://88api.net"],
+        ["openai", "https://grooroute.com"],
+    ]);
+    for (const card of presetChannelCards) {
+        assert.equal("apiKeyUrl" in card, false);
+        assert.ok(modelChannelProtocolOptions.some(({ value }) => value === card.protocol));
+    }
+});
+
 test("public parameter translation eligibility keeps exact protocol matching", () => {
-    assert.equal(directAIProviderForProtocol("kie"), "kie");
     assert.equal(directAIProviderForProtocol("apimart"), "apimart");
     assert.equal(directAIProviderForProtocol("autodl"), "autodl");
     assert.equal(directAIProviderForProtocol("ark"), "ark");
     assert.equal(directAIProviderForProtocol("tokendance"), "tokendance");
-    for (const protocol of ["openai", "gemini", "grok2api", "minimax", "mimo", "KIE", " kie ", "APIMart", "ARK", " ark ", "", "unknown"]) {
+    for (const protocol of ["openai", "gemini", "grok2api", "minimax", "mimo", "APIMart", "ARK", " ark ", "", "unknown"]) {
         assert.equal(directAIProviderForProtocol(protocol), null, protocol);
     }
 });
